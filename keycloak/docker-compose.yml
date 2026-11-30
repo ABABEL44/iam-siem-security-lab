@@ -1,0 +1,17 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    container_name: keycloak
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD}
+      KC_LOG: console,file
+      KC_LOG_FILE_OUTPUT: json
+      KC_SPI_EVENTS_LISTENER__JBOSS_LOGGING__SUCCESS_LEVEL: info
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./keycloak-logs:/opt/keycloak/data/log
+      - ./keycloak-data:/opt/keycloak/data/h2
+    restart: unless-stopped
